@@ -5,6 +5,8 @@ public class RankMatch {
 
         Scanner keyboard = new Scanner(System.in);
         int numOfPlayers = 0;
+        int matches = 0;
+        int numberOfCardsDealt = 0;
 
         System.out.println();
         System.out.println("****************************");
@@ -36,8 +38,32 @@ public class RankMatch {
 
             System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
             int guessNumber = keyboard.nextInt();
+            System.out.println();
+            System.out.println("Dealing cards...");
 
+            matches = 0;
+            numberOfCardsDealt = 0;
+            Deck gameDeck = new Deck();
+
+            Deck previousCard = gameDeck.deal();
+            System.out.println(previousCard);
+
+            for (int each_card = 1; each_card < 52; each_card++) {
+                Deck currentCard = gameDeck.deal();
+                System.out.println(currentCard);
+                numberOfCardsDealt++;
+
+                if (currentCard.getRank().equalsIgnoreCase(targetRank)) {
+                    matches++;
+                    System.out.println("Match found! " + matches + " of " + targetRank + " found.");
+                }
+
+                if (matches == requiredMatches) {
+                    System.out.println("Found " + requiredMatches + " of " + targetRank);
+                    break;
+                }
+            }
+            // say how many cards were dealt, perform calculation and return final score(1dp)
         }
-
     }
 }

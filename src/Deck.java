@@ -19,12 +19,27 @@ public class Deck {
 
     public Deck() {
       deck = new ArrayList<>();
-
         for (int i = 0; i < 52; i++) {
             String card = ranks[i % 13] + " of " + suits[i / 13];
             this.deck.add(card);
         }
         Collections.shuffle(this.deck);
+    }
+
+    public Deck(String cardStr) {
+        String[] parts = cardStr.split(" of ");
+        this.rank = java.util.Arrays.asList(ranks).indexOf(parts[0]);
+        this.suit = java.util.Arrays.asList(suits).indexOf(parts[1]);
+    }
+
+    public Deck deal() {
+        if (this.deck.size() > 0) {
+            String card = this.deck.get(0);
+            this.deck.remove(0);
+            return new Deck(card);
+        } else {
+            return null;
+        }
     }
 
     public String getRank() {
