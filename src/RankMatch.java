@@ -1,14 +1,19 @@
 import java.util.Scanner;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.io.File;
+import java.io.FileWriter;
 
 public class RankMatch {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception{
 
         Scanner keyboard = new Scanner(System.in);
         int numOfPlayers = 0;
         int matches = 0;
         int numberOfCardsDealt = 0;
+        File fileIn = new File("src/highscore.txt");
+        Scanner fileInput = new Scanner(fileIn);
+        FileWriter fileOut = new FileWriter("src/highscore.txt", true);
 
         System.out.println();
         System.out.println("****************************");
@@ -72,7 +77,7 @@ public class RankMatch {
             double score = players[i - 1].calculateFinalScore(guessNumber, numberOfCardsDealt, matches);
             System.out.println("Actual cards dealt: " + numberOfCardsDealt + ". Calculation: abs(" + numberOfCardsDealt + " - " + guessNumber + ") / " + matches);
             System.out.printf("%s's final score for this turn is : %.1f%n", players[i - 1].getName(), score);
-
+            fileOut.write(players[i - 1].getName() + " - " + score + "\n");
         }
 
         Arrays.sort(players, Comparator.comparingDouble(Player::getFinalScore));
@@ -81,5 +86,9 @@ public class RankMatch {
         for (int i = 0; i < players.length; i++) {
             System.out.printf("%d) %s : %.1f%n", i + 1, players[i].getName() + " final score ", players[i].getFinalScore());
         }
+
+        //while (fileInput.hasNextLine()) {
+
+        fileOut.close();
     }
 }
