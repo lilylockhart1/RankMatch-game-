@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.io.File;
 import java.io.FileWriter;
 
+// add display for the other rank matches (2,3,4) and their high score tables
 //need to fix why some arent going to 1 dp
 // add a method to sort the high score file and display the top 5 scores
 
@@ -16,6 +17,12 @@ public class RankMatch {
         int numberOfCardsDealt = 0;
         File fileIn = new File("src/highscore.txt");
         FileWriter fileOut = new FileWriter("src/highscore.txt", true);
+        FileWriter fileOut2 = new FileWriter("src/highscore_2.txt", true);
+        FileWriter fileOut3 = new FileWriter("src/highscore.txt_3", true);
+        FileWriter fileOut4 = new FileWriter("src/highscore.txt_4", true);
+
+
+
 
         System.out.println();
         System.out.println("****************************");
@@ -79,6 +86,17 @@ public class RankMatch {
             System.out.println("Actual cards dealt: " + numberOfCardsDealt + ". Calculation: abs(" + numberOfCardsDealt + " - " + guessNumber + ") / " + matches);
             System.out.printf("%s's final score for this turn is : %.1f%n", players[i - 1].getName(), score);
             fileOut.write(players[i - 1].getName() + " - " + score + "\n");
+
+            if (requiredMatches == 2){
+            fileOut2.write(players[i - 1].getName() + " - " + score + "\n");
+            } else if (requiredMatches == 3){
+                fileOut3.write(players[i - 1].getName() + " - " + score + "\n");
+            } else if (requiredMatches == 4){
+                fileOut4.write(players[i - 1].getName() + " - " + score + "\n");
+            } else {
+                fileOut.write(players[i - 1].getName() + " - " + score + "\n");
+            }
+
         }
 
         Arrays.sort(players, Comparator.comparingDouble(Player::getFinalScore));
@@ -87,14 +105,18 @@ public class RankMatch {
         for (int i = 0; i < players.length; i++) {
             System.out.printf("%d) %s : %.1f%n", i + 1, players[i].getName() + " final score ", players[i].getFinalScore());
         }
+
         fileOut.close();
+        fileOut2.close();
+        fileOut3.close();
+        fileOut4.close();
 
         System.out.print("\nView the high score tables? (y/n): ");
         String viewHighScores = keyboard.next().toLowerCase();
 
         if (viewHighScores.equals("y")) {
             Scanner fileInput = new Scanner(new File("src/highscore.txt"));
-            System.out.println("\nHigh Scores:");
+            System.out.println("\nOverall High Score Table:");
 
             Player.displayTopHighScores();
             fileInput.close();

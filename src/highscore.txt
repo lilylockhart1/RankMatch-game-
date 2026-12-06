@@ -11,3 +11,4 @@ janice - 4.666666666666667
 lily - 2.5
 lily - 4.0
 lily - 6.0
+lily - 8.5
