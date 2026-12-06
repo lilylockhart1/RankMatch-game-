@@ -4,6 +4,8 @@ import java.util.Comparator;
 import java.io.File;
 import java.io.FileWriter;
 
+//need to fix why some arent going to 1 dp
+
 public class RankMatch {
     public static void main(String[] args) throws Exception{
 
@@ -12,7 +14,6 @@ public class RankMatch {
         int matches = 0;
         int numberOfCardsDealt = 0;
         File fileIn = new File("src/highscore.txt");
-        Scanner fileInput = new Scanner(fileIn);
         FileWriter fileOut = new FileWriter("src/highscore.txt", true);
 
         System.out.println();
@@ -37,7 +38,6 @@ public class RankMatch {
 
         System.out.println();
         for (int i = 1; i <= numOfPlayers; i++) {
-            System.out.println();
             System.out.print(players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
             String targetRank = keyboard.next();
 
@@ -86,9 +86,38 @@ public class RankMatch {
         for (int i = 0; i < players.length; i++) {
             System.out.printf("%d) %s : %.1f%n", i + 1, players[i].getName() + " final score ", players[i].getFinalScore());
         }
-
-        //while (fileInput.hasNextLine()) {
-
         fileOut.close();
+
+        System.out.print("\nView the high score tables? (y/n): ");
+        String viewHighScores = keyboard.next().toLowerCase();
+
+        if (viewHighScores.equals("y")) {
+            Scanner fileInput = new Scanner(new File("src/highscore.txt"));
+            System.out.println("\nHigh Scores:");
+            try {
+                // 1. Read all lines from the high score file into a list
+                java.util.List<String> lines = java.nio.file.Files.readAllLines(new File("src/highscore.txt").toPath());
+
+                if (lines.isEmpty()) {
+                    System.out.println("No high scores recorded yet.");
+                } else {
+                    // 2. Sort the lines based on the score value (assuming format "Name - Score")
+                    lines.sort((line1, line2) -> {
+                        double score1 = Double.parseDouble(line1.split(" - ")[1]);
+                        double score2 = Double.parseDouble(line2.split(" - ")[1]);
+                        return Double.compare(score1, score2);
+                    });
+
+                    // 3. Print up to the top 5 scores
+                    int limit = Math.min(lines.size(), 5);
+                    for (int i = 0; i < limit; i++) {
+                        System.out.printf("%d) %s%n", i + 1, lines.get(i));
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Could not read high score file.");
+            }
+            fileInput.close();
+        }
     }
 }

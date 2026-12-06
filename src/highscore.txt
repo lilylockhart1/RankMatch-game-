@@ -1,2 +1,11 @@
 lily - 10.5
 callum - 12.0
+rebecca - 6.0
+fiona - 1.0
+molly - 7.0
+zoe - 0.5
+erin - 3.6666666666666665
+ruth - 4.0
+libby - 5.0
+janice - 4.666666666666667
+lily - 2.5
