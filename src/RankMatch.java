@@ -1,4 +1,6 @@
 import java.util.Scanner;
+import java.util.Arrays;
+import java.util.Comparator;
 
 public class RankMatch {
     public static void main(String[] args) {
@@ -21,16 +23,17 @@ public class RankMatch {
             System.out.println("Invalid number of players. Please enter a number between 1 and 4.");
         }
 
-        String[] playerNames = new String[numOfPlayers];
+        Player[] players = new Player[numOfPlayers];
 
         for (int i = 1; i <= numOfPlayers; i++) {
             System.out.print("Enter the name for Player " + i + ": ");
-            playerNames[i - 1] = keyboard.next();
+            players[i - 1] = new Player(keyboard.next());
         }
 
         System.out.println();
         for (int i = 1; i <= numOfPlayers; i++) {
-            System.out.print(playerNames[i - 1] + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
+            System.out.println();
+            System.out.print(players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
             String targetRank = keyboard.next();
 
             System.out.print("How many rank matches are required? (2-4): ");
@@ -55,15 +58,28 @@ public class RankMatch {
 
                 if (currentCard.getRank().equalsIgnoreCase(targetRank)) {
                     matches++;
-                    System.out.println("Match found! " + matches + " of " + targetRank + " found.");
+                    System.out.println("Match found! " + matches + " of " + requiredMatches + " found.");
                 }
 
                 if (matches == requiredMatches) {
-                    System.out.println("Found " + requiredMatches + " of " + targetRank);
+                    System.out.println("Found " + matches + " of " + requiredMatches);
                     break;
                 }
             }
             // say how many cards were dealt, perform calculation and return final score(1dp)
+            System.out.println();
+            System.out.println(players[i - 1].getName() + " guessed " + guessNumber + " cards before finding " + matches + " matches of rank " + targetRank + ".");
+            double score = players[i - 1].calculateFinalScore(guessNumber, numberOfCardsDealt, matches);
+            System.out.println("Actual cards dealt: " + numberOfCardsDealt + ". Calculation: abs(" + numberOfCardsDealt + " - " + guessNumber + ") / " + matches);
+            System.out.printf("%s's final score for this turn is : %.1f%n", players[i - 1].getName(), score);
+
+        }
+
+        Arrays.sort(players, Comparator.comparingDouble(Player::getFinalScore));
+
+        System.out.println("\nFinal scores:");
+        for (int i = 0; i < players.length; i++) {
+            System.out.printf("%d) %s : %.1f%n", i + 1, players[i].getName() + " final score ", players[i].getFinalScore());
         }
     }
 }
