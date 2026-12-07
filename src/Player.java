@@ -1,9 +1,14 @@
 import java.io.File;
 import java.io.FileWriter;
+import java.util.Random;
 
 public class Player {
     private final String name;
     private double finalScore;
+    private static final Random random = new Random();
+    private String targetRank;
+    private int requiredMatches;
+    private int guessNumber;
 
     public Player(String name) {
         this.name = name;
@@ -168,5 +173,29 @@ public class Player {
         } catch (Exception e) {
             System.out.println("Could not read or parse the high score file.");
         }
+    }
+
+    public void chooseComputerTurn() {
+        String[] ranks = {
+                "2", "3", "4", "5", "6", "7", "8", "9", "10",
+                "Jack", "Queen", "King", "Ace"
+        };
+
+        Random random = new Random();
+        targetRank = ranks[random.nextInt(ranks.length)];
+        requiredMatches = random.nextInt(3) + 2; // 2–4
+        guessNumber = random.nextInt(52) + 1;    // 1–52
+    }
+
+    public String getTargetRank() {
+        return targetRank;
+    }
+
+    public int getRequiredMatches() {
+        return requiredMatches;
+    }
+
+    public int getGuessNumber() {
+        return guessNumber;
     }
 }

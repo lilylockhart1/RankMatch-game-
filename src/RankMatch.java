@@ -38,38 +38,77 @@ public class RankMatch {
         for (int i = 1; i <= numOfPlayers; i++) {
             System.out.print("Enter the name for Player " + i + ": ");
             players[i - 1] = new Player(keyboard.next());
+            String targetRank;
+            int requiredMatches;
+            int guessNumber;
+            if (players[i - 1].getName().equalsIgnoreCase("Computer")) {
+                players[i - 1].chooseComputerTurn();
+
+                targetRank = players[i - 1].getTargetRank();
+                requiredMatches = players[i - 1].getRequiredMatches();
+                guessNumber = players[i - 1].getGuessNumber();
+
+                System.out.println("Computer chose rank " + targetRank
+                        + ", " + requiredMatches + " matches, and guessed "
+                        + guessNumber + " cards.");
+            }
         }
 
         System.out.println();
 
         // Player turns loop
+        // Player turns loop
         for (int i = 1; i <= numOfPlayers; i++) {
-            System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
-            String targetRank = keyboard.next();
+            String targetRank;
+            int requiredMatches;
+            int guessNumber;
 
-            while (!Arrays.asList("2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace").contains(targetRank)) {
-                System.out.println("Invalid rank. Please choose a valid rank.");
+            // Check if this player is the computer
+            if (players[i - 1].getName().equalsIgnoreCase("Computer")) {
+                players[i - 1].chooseComputerTurn();
+                targetRank = players[i - 1].getTargetRank();
+                requiredMatches = players[i - 1].getRequiredMatches();
+                guessNumber = players[i - 1].getGuessNumber();
+
+                // Mimic the exact layout/prompts of a human player turn
+                System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
+                System.out.println(targetRank);
+
+                System.out.print("How many rank matches are required? (2-4): ");
+                System.out.println(requiredMatches);
+
+                System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
+                System.out.println(guessNumber);
+                System.out.println();
+            } else {
+                // Normal human player prompts
                 System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
                 targetRank = keyboard.next();
-            }
 
-            System.out.print("How many rank matches are required? (2-4): ");
-            int requiredMatches = keyboard.nextInt();
+                while (!Arrays.asList("2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace").contains(targetRank)) {
+                    System.out.println("Invalid rank. Please choose a valid rank.");
+                    System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
+                    targetRank = keyboard.next();
+                }
 
-            while (requiredMatches < 2 || requiredMatches > 4) {
-                System.out.println("Invalid number of matches. Please enter a number between 2 and 4.");
                 System.out.print("How many rank matches are required? (2-4): ");
                 requiredMatches = keyboard.nextInt();
-            }
 
-            System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
-            int guessNumber = keyboard.nextInt();
-            System.out.println();
+                while (requiredMatches < 2 || requiredMatches > 4) {
+                    System.out.println("Invalid number of matches. Please enter a number between 2 and 4.");
+                    System.out.print("How many rank matches are required? (2-4): ");
+                    requiredMatches = keyboard.nextInt();
+                }
 
-            while (guessNumber < 1 || guessNumber > 52) {
-                System.out.println("Invalid guess. Please enter a number between 1 and 52.");
                 System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
                 guessNumber = keyboard.nextInt();
+                System.out.println();
+
+                while (guessNumber < 1 || guessNumber > 52) {
+                    System.out.println("Invalid guess. Please enter a number between 1 and 52.");
+                    System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
+                    guessNumber = keyboard.nextInt();
+                }
             }
 
             System.out.println("Dealing cards...");
