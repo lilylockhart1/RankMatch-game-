@@ -1,11 +1,22 @@
-import java.util.ArrayList;
-import java.util.Scanner;
-import java.util.Arrays;
-import java.util.Comparator;
+import java.util.*;
 import java.io.File;
 import java.io.FileWriter;
 
 public class RankMatch {
+    private int numOfPlayers;
+
+    public int numOfPlayers() {
+        return this.numOfPlayers;
+    }
+
+    public void numOfPlayers(int numOfPlayers) {
+        if (numOfPlayers >= 1 && numOfPlayers <= 4) {
+            this.numOfPlayers = numOfPlayers;
+        } else {
+            System.out.println("Invalid number of players. Must be between 1 and 4.");
+        }
+    }
+
     public static void main(String[] args) throws Exception{
 
         Scanner keyboard = new Scanner(System.in);
@@ -35,28 +46,14 @@ public class RankMatch {
 
         Player[] players = new Player[numOfPlayers];
 
+        // Name entry loop (clean and strictly collects names)
         for (int i = 1; i <= numOfPlayers; i++) {
             System.out.print("Enter the name for Player " + i + ": ");
             players[i - 1] = new Player(keyboard.next());
-            String targetRank;
-            int requiredMatches;
-            int guessNumber;
-            if (players[i - 1].getName().equalsIgnoreCase("Computer")) {
-                players[i - 1].chooseComputerTurn();
-
-                targetRank = players[i - 1].getTargetRank();
-                requiredMatches = players[i - 1].getRequiredMatches();
-                guessNumber = players[i - 1].getGuessNumber();
-
-                System.out.println("Computer chose rank " + targetRank
-                        + ", " + requiredMatches + " matches, and guessed "
-                        + guessNumber + " cards.");
-            }
         }
 
         System.out.println();
 
-        // Player turns loop
         // Player turns loop
         for (int i = 1; i <= numOfPlayers; i++) {
             String targetRank;
@@ -70,16 +67,11 @@ public class RankMatch {
                 requiredMatches = players[i - 1].getRequiredMatches();
                 guessNumber = players[i - 1].getGuessNumber();
 
-                // Mimic the exact layout/prompts of a human player turn
-                System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
-                System.out.println(targetRank);
-
-                System.out.print("How many rank matches are required? (2-4): ");
-                System.out.println(requiredMatches);
-
-                System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
-                System.out.println(guessNumber);
-                System.out.println();
+                // Display what the computer chose so it mimics a player's turn layout
+                System.out.println("\n" + players[i - 1].getName() + "'s turn:");
+                System.out.println("Chosen target rank: " + targetRank);
+                System.out.println("Required matches: " + requiredMatches);
+                System.out.println("Guessed cards: " + guessNumber);
             } else {
                 // Normal human player prompts
                 System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
