@@ -24,3 +24,5 @@ Siân - 3.3333333333333335
 Caoimhe - 2.0
 Callum - 7.25
 Callum - 7.25
+lily - 1.25
+lily - 1.3
