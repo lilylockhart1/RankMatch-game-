@@ -27,8 +27,10 @@ public class RankMatch {
         System.out.print("\nHow many players? (1-4): ");
         numOfPlayers = keyboard.nextInt();
 
-        if (numOfPlayers < 1 || numOfPlayers > 4) {
+        while (numOfPlayers < 1 || numOfPlayers > 4) {
             System.out.println("Invalid number of players. Please enter a number between 1 and 4.");
+            System.out.print("\nHow many players? (1-4): ");
+            numOfPlayers = keyboard.nextInt();
         }
 
         Player[] players = new Player[numOfPlayers];
@@ -45,12 +47,31 @@ public class RankMatch {
             System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
             String targetRank = keyboard.next();
 
+            while (!Arrays.asList("2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace").contains(targetRank)) {
+                System.out.println("Invalid rank. Please choose a valid rank.");
+                System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
+                targetRank = keyboard.next();
+            }
+
             System.out.print("How many rank matches are required? (2-4): ");
             int requiredMatches = keyboard.nextInt();
+
+            while (requiredMatches < 2 || requiredMatches > 4) {
+                System.out.println("Invalid number of matches. Please enter a number between 2 and 4.");
+                System.out.print("How many rank matches are required? (2-4): ");
+                requiredMatches = keyboard.nextInt();
+            }
 
             System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
             int guessNumber = keyboard.nextInt();
             System.out.println();
+
+            while (guessNumber < 1 || guessNumber > 52) {
+                System.out.println("Invalid guess. Please enter a number between 1 and 52.");
+                System.out.print("How many cards do you think will be dealt before " + requiredMatches + " of rank " + targetRank + " are found? ");
+                guessNumber = keyboard.nextInt();
+            }
+
             System.out.println("Dealing cards...");
 
             ArrayList<String> turnCards = new ArrayList<>();
