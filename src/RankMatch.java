@@ -18,11 +18,8 @@ public class RankMatch {
         File fileIn = new File("src/highscore.txt");
         FileWriter fileOut = new FileWriter("src/highscore.txt", true);
         FileWriter fileOut2 = new FileWriter("src/highscore_2.txt", true);
-        FileWriter fileOut3 = new FileWriter("src/highscore.txt_3", true);
-        FileWriter fileOut4 = new FileWriter("src/highscore.txt_4", true);
-
-
-
+        FileWriter fileOut3 = new FileWriter("src/highscore_3.txt", true);
+        FileWriter fileOut4 = new FileWriter("src/highscore_4.txt", true);
 
         System.out.println();
         System.out.println("****************************");
@@ -59,8 +56,8 @@ public class RankMatch {
 
             matches = 0;
             numberOfCardsDealt = 0;
-            Deck gameDeck = new Deck();
 
+            Deck gameDeck = new Deck();
             Deck previousCard = gameDeck.deal();
             System.out.println(previousCard);
 
@@ -79,6 +76,7 @@ public class RankMatch {
                     break;
                 }
             }
+
             // say how many cards were dealt, perform calculation and return final score(1dp)
             System.out.println();
             System.out.println(players[i - 1].getName() + " guessed " + guessNumber + " cards before finding " + matches + " matches of rank " + targetRank + ".");
@@ -119,6 +117,18 @@ public class RankMatch {
             System.out.println("\nOverall High Score Table:");
 
             Player.displayTopHighScores();
+            fileInput.close();
+
+            System.out.println("\nHigh Score Table for 2 Rank Matches:");
+            Player.displayTop2Rank();
+            fileInput.close();
+
+            System.out.println("\nHigh Score Table for 3 Rank Matches:");
+            Player.displayTop3Rank();
+            fileInput.close();
+
+            System.out.println("\nHigh Score Table for 4 Rank Matches:");
+            Player.displayTop4Rank();
             fileInput.close();
         }
     }
