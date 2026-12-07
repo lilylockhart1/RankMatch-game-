@@ -11,3 +11,17 @@ janice - 4.666666666666667
 lily - 2.5
 lily - 4.0
 lily - 6.0
+lily - 8.5
+lily - 7.0
+lily - 3.5
+lily - 1.0
+Lily - 9.5
+Siân - 12.333333333333334
+Caoimhe - 9.0
+Callum - 1.75
+lily - 2.0
+Siân - 3.3333333333333335
+Caoimhe - 2.0
+Callum - 7.25
+Callum - 7.25
+lily - 1.25
