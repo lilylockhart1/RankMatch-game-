@@ -5,7 +5,7 @@ public class TurnRecord {
     private String targetRank;
     private int requiredMatches;
     private int guessNumber;
-    private ArrayList<String> cardsDealt;
+    private ArrayList<Card> cardsDealt;
     private int actualCardsDealt;
     private double finalScore;
 
@@ -13,7 +13,7 @@ public class TurnRecord {
         return finalScore;
     }
 
-    public TurnRecord(String playerName, String targetRank, int requiredMatches, int guessNumber, ArrayList<String> cardsDealt, int actualCardsDealt, double finalScore) {
+    public TurnRecord(String playerName, String targetRank, int requiredMatches, int guessNumber, ArrayList<Card> cardsDealt, int actualCardsDealt, double finalScore) {
         this.playerName = playerName;
         this.targetRank = targetRank;
         this.requiredMatches = requiredMatches;
@@ -30,9 +30,9 @@ public class TurnRecord {
         System.out.println("Dealing cards...");
         int matches = 0;
 
-        for(String card : this.cardsDealt) {
+        for (Card card : this.cardsDealt) {
             System.out.println(card);
-            if (card.toLowerCase().contains(this.targetRank.toLowerCase())) {
+            if (card.getRank().equalsIgnoreCase(this.targetRank)) {
                 ++matches;
                 System.out.println("Match found! " + matches + " of " + this.requiredMatches + " found.");
                 if (matches == this.requiredMatches) {

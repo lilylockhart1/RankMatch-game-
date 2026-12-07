@@ -40,3 +40,11 @@ lily - 4.5
 computer - 3.5
 lily - 1.0
 computer - 8.8
+Judy - 3.7
+Marge - 1.0
+Computer - 4.5
+lily - 8.0
+lily - 1.5
+callum - 2.7
+rebecca - 6.0
+computer - 0.8

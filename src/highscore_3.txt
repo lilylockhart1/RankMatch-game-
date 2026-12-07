@@ -1,3 +1,6 @@
 Siân - 3.3333333333333335
 Computer - 2.0
 computer - 7.7
+Judy - 3.7
+lily - 8.0
+callum - 2.7

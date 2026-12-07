@@ -8,3 +8,5 @@ lily - 2.0
 lily - 3.0
 lily - 10.0
 computer - 3.5
+Marge - 1.0
+lily - 1.5

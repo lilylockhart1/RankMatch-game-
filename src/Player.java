@@ -1,11 +1,9 @@
 import java.io.File;
-import java.io.FileWriter;
 import java.util.Random;
 
 public class Player {
     private final String name;
     private double finalScore;
-    private static final Random random = new Random();
     private String targetRank;
     private int requiredMatches;
     private int guessNumber;
@@ -59,7 +57,8 @@ public class Player {
             // Loop through up to the top 5 scores
             int limit = Math.min(lines.size(), 5);
             for (int i = 0; i < limit; i++) {
-                System.out.printf("%d) %s%n", i + 1, lines.get(i));
+                String[] parts = lines.get(i).split(" - ");
+                System.out.printf("%d) %s - %.1f%n", i + 1, parts[0], Double.parseDouble(parts[1]));
             }
 
         } catch (Exception e) {

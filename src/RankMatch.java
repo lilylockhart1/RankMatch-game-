@@ -1,5 +1,7 @@
-import java.util.*;
-import java.io.File;
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.io.FileWriter;
 
 public class RankMatch {
@@ -105,20 +107,20 @@ public class RankMatch {
 
             System.out.println("Dealing cards...");
 
-            ArrayList<String> turnCards = new ArrayList<>();
+            ArrayList<Card> turnCards = new ArrayList<>();
 
             matches = 0;
             numberOfCardsDealt = 0;
 
             Deck gameDeck = new Deck();
-            Deck previousCard = gameDeck.deal();
+            Card previousCard = gameDeck.deal();
             System.out.println(previousCard);
-            turnCards.add(previousCard.toString());
+            turnCards.add(previousCard);
 
             for (int each_card = 1; each_card < 52; each_card++) {
-                Deck currentCard = gameDeck.deal();
+                Card currentCard = gameDeck.deal();
                 System.out.println(currentCard);
-                turnCards.add(currentCard.toString());
+                turnCards.add(currentCard);
                 numberOfCardsDealt++;
 
                 if (currentCard.getRank().equalsIgnoreCase(targetRank)) {

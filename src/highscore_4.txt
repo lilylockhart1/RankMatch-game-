@@ -9,3 +9,6 @@ Bob - 0.5
 lily - 4.5
 lily - 1.0
 computer - 8.8
+Computer - 4.5
+rebecca - 6.0
+computer - 0.8
