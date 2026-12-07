@@ -20,13 +20,11 @@ public class RankMatch {
 
         ArrayList<TurnRecord> gameHistory = new ArrayList<>();
 
-        System.out.println();
-        System.out.println("****************************");
+        System.out.println("\n****************************");
         System.out.println("*** Welcome to RankMatch ***");
         System.out.println("****************************");
-        System.out.println();
 
-        System.out.print("How many players? (1-4): ");
+        System.out.print("\nHow many players? (1-4): ");
         numOfPlayers = keyboard.nextInt();
 
         if (numOfPlayers < 1 || numOfPlayers > 4) {
@@ -159,6 +157,11 @@ public class RankMatch {
                 }
             }
         }
+
+        System.out.println("\n*****************************");
+        System.out.println("*** Thank You For Playing ***");
+        System.out.println("*****************************");
+
         keyboard.close();
     }
 }

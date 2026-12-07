@@ -20,7 +20,6 @@ public class TurnRecord {
     }
 
     public void displayReplay() {
-        System.out.println("\n----------------------------------------");
         System.out.println("Replaying turn for: " + this.playerName);
         System.out.println("Target Rank: " + this.targetRank + " | Required Matches: " + this.requiredMatches);
         System.out.println("Guess: " + this.guessNumber);
@@ -39,6 +38,5 @@ public class TurnRecord {
         }
 
         System.out.println("\n" + this.playerName + " guessed " + this.guessNumber + " cards and achieved a final score of: " + this.finalScore);
-        System.out.println("----------------------------------------");
     }
 }
