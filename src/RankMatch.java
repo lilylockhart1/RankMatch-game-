@@ -42,7 +42,7 @@ public class RankMatch {
 
         // Player turns loop
         for (int i = 1; i <= numOfPlayers; i++) {
-            System.out.print(players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
+            System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
             String targetRank = keyboard.next();
 
             System.out.print("How many rank matches are required? (2-4): ");
@@ -102,7 +102,6 @@ public class RankMatch {
                 fileOut.write(players[i - 1].getName() + " - " + formattedScore + "\n");
             }
 
-            // ADDED HERE: Save the turn history record inside the loop while 'i' and variables are valid
             gameHistory.add(new TurnRecord(
                     players[i - 1].getName(),
                     targetRank,
@@ -147,6 +146,7 @@ public class RankMatch {
         String viewReplay = keyboard.next().toLowerCase();
 
         if (viewReplay.equals("y")) {
+            gameHistory.sort(Comparator.comparingDouble(TurnRecord::getFinalScore));
             System.out.println("\nReplaying the entire game...");
             for (TurnRecord record : gameHistory) {
                 record.displayReplay();

@@ -9,6 +9,10 @@ public class TurnRecord {
     private int actualCardsDealt;
     private double finalScore;
 
+    public double getFinalScore() {
+        return finalScore;
+    }
+
     public TurnRecord(String playerName, String targetRank, int requiredMatches, int guessNumber, ArrayList<String> cardsDealt, int actualCardsDealt, double finalScore) {
         this.playerName = playerName;
         this.targetRank = targetRank;
@@ -20,7 +24,7 @@ public class TurnRecord {
     }
 
     public void displayReplay() {
-        System.out.println("Replaying turn for: " + this.playerName);
+        System.out.println("\nReplaying turn for: " + this.playerName);
         System.out.println("Target Rank: " + this.targetRank + " | Required Matches: " + this.requiredMatches);
         System.out.println("Guess: " + this.guessNumber);
         System.out.println("Dealing cards...");

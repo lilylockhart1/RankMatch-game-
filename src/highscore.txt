@@ -28,3 +28,5 @@ lily - 1.25
 lily - 0.6666666666666666
 lily - 3.0
 lily - 4.5
+lily - 0.8
+callum - 2.0
