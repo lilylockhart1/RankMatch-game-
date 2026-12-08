@@ -4,6 +4,11 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.io.FileWriter;
 
+//fix the error its not counting one of the cards
+//implent display top score instead of 5 identical ones
+// implement a play again feature
+
+
 public class RankMatch {
     private int numOfPlayers;
 
@@ -19,7 +24,7 @@ public class RankMatch {
         }
     }
 
-    public static void main(String[] args) throws Exception{
+    public static void main(String[] args) throws Exception {
 
         Scanner keyboard = new Scanner(System.in);
         int numOfPlayers = 0;
@@ -48,7 +53,6 @@ public class RankMatch {
 
         Player[] players = new Player[numOfPlayers];
 
-        // Name entry loop (clean and strictly collects names)
         for (int i = 1; i <= numOfPlayers; i++) {
             System.out.print("Enter the name for Player " + i + ": ");
             players[i - 1] = new Player(keyboard.next());
@@ -56,32 +60,28 @@ public class RankMatch {
 
         System.out.println();
 
-        // Player turns loop
         for (int i = 1; i <= numOfPlayers; i++) {
             String targetRank;
             int requiredMatches;
             int guessNumber;
 
-            // Check if this player is the computer
             if (players[i - 1].getName().equalsIgnoreCase("Computer")) {
                 players[i - 1].chooseComputerTurn();
                 targetRank = players[i - 1].getTargetRank();
                 requiredMatches = players[i - 1].getRequiredMatches();
                 guessNumber = players[i - 1].getGuessNumber();
 
-                // Display what the computer chose so it mimics a player's turn layout
                 System.out.println("\n" + players[i - 1].getName() + "'s turn:");
                 System.out.println("Chosen target rank: " + targetRank);
                 System.out.println("Required matches: " + requiredMatches);
                 System.out.println("Guessed cards: " + guessNumber);
             } else {
-                // Normal human player prompts
-                System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
+                System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace): ");
                 targetRank = keyboard.next();
 
-                while (!Arrays.asList("2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace").contains(targetRank)) {
+                while (!Arrays.asList(Card.RANKS).contains(targetRank)) {
                     System.out.println("Invalid rank. Please choose a valid rank.");
-                    System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9 , 10, Jack, Queen, King, Ace): ");
+                    System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace): ");
                     targetRank = keyboard.next();
                 }
 
@@ -134,7 +134,6 @@ public class RankMatch {
                 }
             }
 
-            // Calculate final score and format strictly to 1 decimal place using String.format
             System.out.println();
             System.out.println(players[i - 1].getName() + " guessed " + guessNumber + " cards before finding " + matches + " matches of rank " + targetRank + ".");
             double score = players[i - 1].calculateFinalScore(guessNumber, numberOfCardsDealt, matches);
@@ -143,7 +142,6 @@ public class RankMatch {
             System.out.println("Actual cards dealt: " + numberOfCardsDealt + ". Calculation: abs(" + numberOfCardsDealt + " - " + guessNumber + ") / " + matches);
             System.out.printf("%s's final score for this turn is : %.1f%n", players[i - 1].getName(), score);
 
-            // Write to files with formatted score string to ensure 1dp consistency
             fileOut.write(players[i - 1].getName() + " - " + formattedScore + "\n");
 
             if (requiredMatches == 2){
@@ -170,8 +168,8 @@ public class RankMatch {
         Arrays.sort(players, Comparator.comparingDouble(Player::getFinalScore));
 
         System.out.println("\nFinal scores:");
-        for (int i = 0; i < players.length; i++) {
-            System.out.printf("%d) %s : %.1f%n", i + 1, players[i].getName() + " final score ", players[i].getFinalScore());
+        for (int j = 0; j < players.length; j++) {
+            System.out.printf("%d) %s : %.1f%n", j + 1, players[j].getName() + " final score ", players[j].getFinalScore());
         }
 
         fileOut.close();
@@ -184,16 +182,16 @@ public class RankMatch {
 
         if (viewHighScores.equals("y")) {
             System.out.println("\nOverall High Score Table:");
-            Player.displayTopHighScores();
+            Player.displayTopScores("src/highscore.txt");
 
             System.out.println("\nHigh Score Table for 2 Rank Matches:");
-            Player.displayTop2Rank();
+            Player.displayTopScores("src/highscore_2.txt");
 
             System.out.println("\nHigh Score Table for 3 Rank Matches:");
-            Player.displayTop3Rank();
+            Player.displayTopScores("src/highscore_3.txt");
 
             System.out.println("\nHigh Score Table for 4 Rank Matches:");
-            Player.displayTop4Rank();
+            Player.displayTopScores("src/highscore_4.txt");
         }
 
         System.out.print("\nView the replay? (y/n): ");

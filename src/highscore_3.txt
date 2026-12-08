@@ -4,3 +4,4 @@ computer - 7.7
 Judy - 3.7
 lily - 8.0
 callum - 2.7
+lily - 3.3
