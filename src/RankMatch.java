@@ -4,8 +4,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.io.FileWriter;
 
-//fix the error its not counting one of the cards
-//implent display top score instead of 5 identical ones
+//fix the error it's not counting one of the cards
 // implement a play again feature
 
 
@@ -113,9 +112,10 @@ public class RankMatch {
             numberOfCardsDealt = 0;
 
             Deck gameDeck = new Deck();
-            Card previousCard = gameDeck.deal();
-            System.out.println(previousCard);
-            turnCards.add(previousCard);
+            Card firstCard = gameDeck.deal();
+            System.out.println(firstCard);
+            turnCards.add(firstCard);
+            numberOfCardsDealt++;
 
             for (int each_card = 1; each_card < 52; each_card++) {
                 Card currentCard = gameDeck.deal();

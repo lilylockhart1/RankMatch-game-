@@ -11,3 +11,4 @@ computer - 3.5
 Marge - 1.0
 lily - 1.5
 lily - 0.0
+lily - 9.5

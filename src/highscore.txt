@@ -50,3 +50,4 @@ rebecca - 6.0
 computer - 0.8
 lily - 0.0
 lily - 3.3
+lily - 9.5
