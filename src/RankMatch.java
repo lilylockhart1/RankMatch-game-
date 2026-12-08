@@ -4,25 +4,10 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.io.FileWriter;
 
-//fix the error it's not counting one of the cards
 // implement a play again feature
 
 
 public class RankMatch {
-    private int numOfPlayers;
-
-    public int numOfPlayers() {
-        return this.numOfPlayers;
-    }
-
-    public void numOfPlayers(int numOfPlayers) {
-        if (numOfPlayers >= 1 && numOfPlayers <= 4) {
-            this.numOfPlayers = numOfPlayers;
-        } else {
-            System.out.println("Invalid number of players. Must be between 1 and 4.");
-        }
-    }
-
     public static void main(String[] args) throws Exception {
 
         Scanner keyboard = new Scanner(System.in);
