@@ -20,6 +20,15 @@ public class RankMatch {
         }
     }
 
+    private static String matchRankIgnoreCase(String input) {
+        for (String rank : Card.RANKS) {
+            if (rank.equalsIgnoreCase(input.trim())) {
+                return rank;
+            }
+        }
+        return null;
+    }
+
     public static void main(String[] args) throws Exception {
 
         Scanner keyboard = new Scanner(System.in);
@@ -76,13 +85,12 @@ public class RankMatch {
                     System.out.println("Guessed cards: " + guessNumber);
                 } else {
                     System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace): ");
-                    String rawRank = keyboard.next().trim();
-                    targetRank = rawRank.substring(0, 1).toUpperCase() + rawRank.substring(1).toLowerCase();
+                    targetRank = matchRankIgnoreCase(keyboard.next());
 
-                    while (!Arrays.asList(Card.RANKS).contains(targetRank)) {
+                    while (targetRank == null) {
                         System.out.println("Invalid rank. Please choose a valid rank.");
                         System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace): ");
-                        targetRank = keyboard.next();
+                        targetRank = matchRankIgnoreCase(keyboard.next());
                     }
 
                     System.out.print("How many rank matches are required? (2-4): ");
