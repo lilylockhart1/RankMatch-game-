@@ -4,10 +4,22 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.io.FileWriter;
 
-// implement a play again feature
+
 
 
 public class RankMatch {
+
+    private static String readYesNo(Scanner keyboard, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String choice = keyboard.next().trim().toLowerCase();
+            if (choice.equals("y") || choice.equals("n")) {
+                return choice;
+            }
+            System.out.println("Invalid input. Please enter 'y' or 'n'.");
+        }
+    }
+
     public static void main(String[] args) throws Exception {
 
         Scanner keyboard = new Scanner(System.in);
@@ -64,7 +76,8 @@ public class RankMatch {
                     System.out.println("Guessed cards: " + guessNumber);
                 } else {
                     System.out.print("\n" + players[i - 1].getName() + ", choose a target rank (2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace): ");
-                    targetRank = keyboard.next();
+                    String rawRank = keyboard.next().trim();
+                    targetRank = rawRank.substring(0, 1).toUpperCase() + rawRank.substring(1).toLowerCase();
 
                     while (!Arrays.asList(Card.RANKS).contains(targetRank)) {
                         System.out.println("Invalid rank. Please choose a valid rank.");
@@ -174,8 +187,7 @@ public class RankMatch {
             fileOut3.close();
             fileOut4.close();
 
-            System.out.print("\nView the high score tables? (y/n): ");
-            String viewHighScores = keyboard.next().toLowerCase();
+            String viewHighScores = readYesNo(keyboard, "\nView the high score tables? (y/n): ");
 
             if (viewHighScores.equals("y")) {
                 System.out.println("\nOverall High Score Table:");
@@ -191,8 +203,7 @@ public class RankMatch {
                 Player.displayTopScores("src/highscore_4.txt");
             }
 
-            System.out.print("\nView the replay? (y/n): ");
-            String viewReplay = keyboard.next().toLowerCase();
+            String viewReplay = readYesNo(keyboard, "\nView the replay? (y/n): ");
 
             if (viewReplay.equals("y")) {
                 gameHistory.sort(Comparator.comparingDouble(TurnRecord::getFinalScore));
@@ -207,13 +218,7 @@ public class RankMatch {
                 }
             }
 
-            System.out.print("\nWould you like to play again? (y/n): ");
-            playAgain = keyboard.next().toLowerCase();
-
-            while (!playAgain.equals("y") && !playAgain.equals("n")) {
-                System.out.print("Please enter 'y' or 'n': ");
-                playAgain = keyboard.next().toLowerCase();
-            }
+            playAgain = readYesNo(keyboard, "\nWould you like to play again? (y/n): ");
 
         } while (playAgain.equals("y"));
 
