@@ -4,9 +4,6 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.io.FileWriter;
 
-
-
-
 public class RankMatch {
 
     private static String readYesNo(Scanner keyboard, String prompt) {

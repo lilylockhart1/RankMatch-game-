@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Set;
 
 class RankMatchTest {
-
     @Test
     void cardStoresAndDisplaysRankAndSuit() {
         Card card = new Card("Queen", "Hearts");
@@ -117,6 +116,4 @@ class RankMatchTest {
         assertTrue(output.contains("King"));
         assertTrue(output.contains("1.0"));
     }
-
-
 }
