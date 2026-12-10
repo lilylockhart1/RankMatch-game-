@@ -40,6 +40,6 @@ public class TurnRecord {
                 }
             }
         }
-        System.out.printf("\n" + this.playerName + " guessed " + this.guessNumber + " cards and achieved a final score of : %.1f%n " , this.finalScore);
+        System.out.printf("%n%s guessed %d cards and achieved a final score of: %.1f%n", this.playerName, this.guessNumber, this.finalScore);
     }
 }
