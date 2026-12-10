@@ -2,3 +2,9 @@ Lily - 18.0
 Callum - 2.5
 Caoimhe - 6.5
 Computer - 6.5
+Callum - 2.5
+Maya - 1.0
+Sophie - 4.5
+Ethan - 0.5
+Chloe - 6.0
+Liam - 3.5
